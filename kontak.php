@@ -1,16 +1,25 @@
+<?php
+require_once __DIR__ . '/database.php';
+
+$feedback = null;
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    $feedback = simpanPesanKontak($_POST);
+}
+
+$pribadi = getDataPribadi();
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raya Mahardika Ibrahim — Kontak &amp; Formulir</title>
+  <title><?= htmlspecialchars($pribadi['nama']) ?> — Kontak &amp; Formulir</title>
   
   <!-- CSS Eksternal -->
   <link rel="stylesheet" href="style.css" />
 
   <!-- CSS Internal (Khusus Halaman Formulir Kontak: Apple Liquid Glass) -->
   <style>
-    /* Styling Internal: Khusus Elemen Form dan Input Bergaya Apple Liquid Glass */
     .contact-layout {
       display: grid;
       grid-template-columns: 1fr 1.2fr;
@@ -72,7 +81,6 @@
       color: #ababab;
     }
 
-    /* Styling Elemen Input, Select, dan Textarea Kaca */
     .form-input,
     .form-select,
     .form-textarea {
@@ -105,7 +113,6 @@
       min-height: 120px;
     }
 
-    /* Radio dan Checkbox Grouping */
     .radio-group,
     .checkbox-group {
       display: flex;
@@ -131,6 +138,29 @@
       cursor: pointer;
     }
 
+    .alert-banner {
+      padding: 16px 20px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.875rem;
+      backdrop-filter: blur(16px);
+    }
+
+    .alert-success {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+    }
+
+    .alert-danger {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fecaca;
+    }
+
     @media (max-width: 860px) {
       .contact-layout {
         grid-template-columns: 1fr;
@@ -151,14 +181,14 @@
     <!-- Header & Navigasi Antar Halaman (HTML5 Semantic) -->
     <header class="navbar">
       <div class="nav-container">
-        <a href="index.html" class="brand">
-          <span class="brand-title">Raya Mahardika</span>
+        <a href="index.php" class="brand">
+          <span class="brand-title"><?= htmlspecialchars($pribadi['nama']) ?></span>
           <span class="brand-subtitle">/ portofolio</span>
         </a>
         <nav class="nav-links">
-          <a href="index.html" class="nav-item">Beranda</a>
-          <a href="proyek.html" class="nav-item">Proyek &amp; Riwayat</a>
-          <a href="kontak.html" class="nav-item active">Kontak</a>
+          <a href="index.php" class="nav-item">Beranda</a>
+          <a href="proyek.php" class="nav-item">Proyek &amp; Riwayat</a>
+          <a href="kontak.php" class="nav-item active">Kontak</a>
         </nav>
       </div>
     </header>
@@ -170,9 +200,16 @@
         <div class="section-label">// komunikasi langsung</div>
         <h1 class="hero-title">Hubungi Saya</h1>
         <p class="hero-bio">
-          Punya ide proyek, tawaran kerja sama backend/AOSP, atau sekadar ingin menyapa? Silakan lengkapi formulir di bawah ini atau hubungi saluran resmi yang tersedia.
+          Punya ide proyek, tawaran kerja sama backend/AOSP, atau sekadar ingin menyapa? Silakan lengkapi formulir di bawah ini. Pesan Anda akan langsung tersimpan ke basis data Supabase kami.
         </p>
       </section>
+
+      <?php if ($feedback !== null): ?>
+        <div class="alert-banner <?= $feedback['success'] ? 'alert-success' : 'alert-danger' ?>">
+          <span style="font-size: 1.25rem; font-weight: bold;"><?= $feedback['success'] ? '✓' : '⚠' ?></span>
+          <div><?= htmlspecialchars($feedback['message']) ?></div>
+        </div>
+      <?php endif; ?>
 
       <!-- Layout 2 Kolom: Info Kontak & Formulir Lengkap -->
       <section class="contact-layout">
@@ -189,15 +226,15 @@
           <!-- Elemen Image Avatar Miniatura -->
           <div style="display: flex; align-items: center; gap: 16px; padding: 16px; background: rgba(255, 255, 255, 0.03); border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.1);">
             <img 
-              src="avatar.png" 
-              alt="Avatar Raya" 
+              src="<?= htmlspecialchars($pribadi['avatar'] ?? 'avatar.png') ?>" 
+              alt="Avatar <?= htmlspecialchars($pribadi['nama']) ?>" 
               width="60" 
               height="60" 
-              style="border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.2);"
+              style="border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.2); object-cover: cover;"
             />
             <div>
-              <strong style="color: #fcfcfc; font-size: 0.95rem; display: block;">Raya Mahardika Ibrahim</strong>
-              <span style="color: #ababab; font-size: 0.775rem;">Jakarta, DKI Jakarta, ID</span>
+              <strong style="color: #fcfcfc; font-size: 0.95rem; display: block;"><?= htmlspecialchars($pribadi['nama']) ?></strong>
+              <span style="color: #ababab; font-size: 0.775rem;"><?= htmlspecialchars($pribadi['domisili']) ?></span>
             </div>
           </div>
 
@@ -207,38 +244,44 @@
             <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 14px; font-size: 0.875rem;">
               <li style="display: flex; gap: 10px;">
                 <span style="color: #ababab; width: 80px;">Email:</span>
-                <a href="mailto:rayamahardikaibrahim@gmail.com" style="color: #fcfcfc; text-decoration: underline;">
-                  rayamahardikaibrahim@gmail.com
+                <a href="mailto:<?= htmlspecialchars($pribadi['email']) ?>" style="color: #fcfcfc; text-decoration: underline;">
+                  <?= htmlspecialchars($pribadi['email']) ?>
                 </a>
               </li>
+              <?php if (!empty($pribadi['github_url'])): ?>
               <li style="display: flex; gap: 10px;">
                 <span style="color: #ababab; width: 80px;">GitHub:</span>
-                <a href="https://github.com/rktdnt" target="_blank" rel="noopener noreferrer" style="color: #fcfcfc; text-decoration: underline;">
-                  github.com/rktdnt
+                <a href="<?= htmlspecialchars($pribadi['github_url']) ?>" target="_blank" rel="noopener noreferrer" style="color: #fcfcfc; text-decoration: underline;">
+                  <?= htmlspecialchars(str_replace('https://', '', $pribadi['github_url'])) ?>
                 </a>
               </li>
+              <?php endif; ?>
+              <?php if (!empty($pribadi['linkedin_url'])): ?>
               <li style="display: flex; gap: 10px;">
                 <span style="color: #ababab; width: 80px;">LinkedIn:</span>
-                <a href="https://linkedin.com/in/raya-mahardika-57bb10326" target="_blank" rel="noopener noreferrer" style="color: #fcfcfc; text-decoration: underline;">
-                  in/raya-mahardika-57bb10326
+                <a href="<?= htmlspecialchars($pribadi['linkedin_url']) ?>" target="_blank" rel="noopener noreferrer" style="color: #fcfcfc; text-decoration: underline;">
+                  <?= htmlspecialchars(str_replace('https://linkedin.com/', '', $pribadi['linkedin_url'])) ?>
                 </a>
               </li>
+              <?php endif; ?>
+              <?php if (!empty($pribadi['website_url'])): ?>
               <li style="display: flex; gap: 10px;">
                 <span style="color: #ababab; width: 80px;">Situs:</span>
-                <a href="https://rypl.my.id" target="_blank" rel="noopener noreferrer" style="color: #fcfcfc; text-decoration: underline;">
-                  https://rypl.my.id
+                <a href="<?= htmlspecialchars($pribadi['website_url']) ?>" target="_blank" rel="noopener noreferrer" style="color: #fcfcfc; text-decoration: underline;">
+                  <?= htmlspecialchars($pribadi['website_url']) ?>
                 </a>
               </li>
+              <?php endif; ?>
             </ul>
           </div>
 
-          <!-- CSS Inline Contoh 4: Box catatan ketersediaan -->
+          <!-- Box catatan ketersediaan -->
           <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); padding: 14px; border-radius: 12px;">
             <span style="color: #fcfcfc; font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 4px;">
               ● Status Kerja:
             </span>
             <p style="color: #ababab; font-size: 0.8rem; margin: 0;">
-              Terbuka untuk proyek paruh waktu (Freelance), riset kolaboratif, serta magang di bidang Backend Engineering.
+              <?= htmlspecialchars($pribadi['status_kerja']) ?>
             </p>
           </div>
         </aside>
@@ -248,8 +291,8 @@
           <div class="section-label">// kirim pesan langsung</div>
           <h2 style="color: #ffffff; font-size: 1.35rem; margin-bottom: 20px;">Formulir Pesan</h2>
 
-          <!-- Elemen Form (HTML5 Semantic: <form>) -->
-          <form class="contact-form" id="contact-form" onsubmit="handleFormSubmit(event)">
+          <!-- Elemen Form (HTML5 Semantic: <form>) tersambung ke Supabase -->
+          <form class="contact-form" id="contact-form" method="POST" action="kontak.php">
             <!-- Fieldset 1: Data Pengirim -->
             <fieldset>
               <legend>1. IDENTITAS PENGIRIM</legend>
@@ -258,7 +301,6 @@
                 <label for="nama" class="form-label">
                   Nama Lengkap <span class="required">*</span>
                 </label>
-                <!-- Elemen Input (type="text") -->
                 <input 
                   type="text" 
                   id="nama" 
@@ -273,7 +315,6 @@
                 <label for="email" class="form-label">
                   Alamat Email <span class="required">*</span>
                 </label>
-                <!-- Elemen Input (type="email") -->
                 <input 
                   type="email" 
                   id="email" 
@@ -288,7 +329,6 @@
                 <label for="telepon" class="form-label">
                   Nomor WhatsApp / Telepon (Opsional)
                 </label>
-                <!-- Elemen Input (type="tel") -->
                 <input 
                   type="tel" 
                   id="telepon" 
@@ -357,16 +397,14 @@
               </div>
             </fieldset>
 
-            <!-- Aksi Tombol (Elemen Button & Input Submit/Reset) -->
+            <!-- Aksi Tombol (Elemen Button Submit/Reset) -->
             <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-              <!-- Elemen Button (type="submit") -->
-              <button type="submit" class="btn btn-primary" style="flex: 1; justify-content: center;">
+              <button type="submit" class="btn btn-primary" style="flex: 1; justify-content: center; cursor: pointer;">
                 <span>Kirim Pesan Sekarang</span>
                 <span style="font-weight: bold;">&rarr;</span>
               </button>
 
-              <!-- Elemen Button (type="reset") -->
-              <button type="reset" class="btn btn-secondary">
+              <button type="reset" class="btn btn-secondary" style="cursor: pointer;">
                 <span>Reset Isian</span>
               </button>
             </div>
@@ -380,23 +418,13 @@
       <div class="divider"></div>
       <div class="copyright-row">
         <div class="copyright-text">
-          &copy; <span id="current-year">2026</span> Raya Mahardika Ibrahim. All rights reserved.
+          &copy; <?= date('Y') ?> <?= htmlspecialchars($pribadi['nama']) ?>. All rights reserved.
         </div>
         <div class="tech-text">
-          Halaman: <strong>Kontak</strong> &bull; Navigasi: <a href="index.html" style="color: #fcfcfc;">Beranda</a> | <a href="proyek.html" style="color: #fcfcfc;">Proyek</a>
+          Database: <strong>Supabase</strong> &bull; Halaman: <strong>Kontak</strong> &bull; Navigasi: <a href="index.php" style="color: #fcfcfc;">Beranda</a> | <a href="proyek.php" style="color: #fcfcfc;">Proyek</a>
         </div>
       </div>
     </footer>
   </div>
-
-  <script>
-    // Handler sederhana pengiriman form untuk memberikan feedback interaktif
-    function handleFormSubmit(event) {
-      event.preventDefault();
-      const nama = document.getElementById('nama').value;
-      alert('Terima kasih, ' + nama + '! Pesan Anda telah diterima (simulasi formulir). Kami akan segera membalas ke email Anda.');
-      document.getElementById('contact-form').reset();
-    }
-  </script>
 </body>
 </html>
