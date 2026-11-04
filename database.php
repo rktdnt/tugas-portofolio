@@ -21,13 +21,17 @@
             if (getenv($key) === false) {
                 putenv("{$key}={$val}");
                 $_ENV[$key] = $val;
+                $_SERVER[$key] = $val;
             }
         }
     }
 })();
 
-define('SUPABASE_URL', rtrim(getenv('SUPABASE_URL') ?: '', '/'));
-define('SUPABASE_KEY', getenv('SUPABASE_KEY') ?: '');
+$supabaseUrl = getenv('SUPABASE_URL') ?: ($_ENV['SUPABASE_URL'] ?? ($_SERVER['SUPABASE_URL'] ?? ''));
+$supabaseKey = getenv('SUPABASE_KEY') ?: ($_ENV['SUPABASE_KEY'] ?? ($_SERVER['SUPABASE_KEY'] ?? ''));
+
+define('SUPABASE_URL', rtrim($supabaseUrl, '/'));
+define('SUPABASE_KEY', $supabaseKey);
 
 /**
  * Helper dasar untuk request ke REST API Supabase (PostgREST)
