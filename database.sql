@@ -250,7 +250,9 @@ CREATE TABLE IF NOT EXISTS tbl_kontak (
     kategori TEXT DEFAULT 'diskusi',
     layanan TEXT DEFAULT 'backend',
     pesan TEXT NOT NULL,
-    created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now())
+    is_read BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()),
+    updated_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now())
 );
 
 -- =============================================================================

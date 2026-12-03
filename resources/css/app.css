@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Android Monet Monochrome Palette */
+    --color-palette-light: #fcfcfc;
+    --color-palette-silver: #ababab;
+    --color-palette-charcoal: #525252;
+    --color-palette-dark: #191919;
+
+    /* Apple Liquid Glass Tokens */
+    --color-apple-canvas: #121212;
+    --color-apple-glassBase: rgba(255, 255, 255, 0.045);
+    --color-apple-glassHover: rgba(255, 255, 255, 0.08);
+    --color-apple-glassElevated: rgba(255, 255, 255, 0.12);
+    --color-apple-dock: rgba(25, 25, 25, 0.78);
+    --color-apple-borderSubtle: rgba(255, 255, 255, 0.08);
+    --color-apple-borderRim: rgba(255, 255, 255, 0.16);
+    --color-apple-borderBright: rgba(255, 255, 255, 0.32);
+
+    /* Liquid Glass Shadows */
+    --shadow-glass-sm: 0 4px 16px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+    --shadow-glass-md: 0 16px 36px -8px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    --shadow-glass-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.28);
+    --shadow-glass-hover: 0 28px 56px -12px rgba(0, 0, 0, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+    --shadow-palette-glow: 0 10px 25px -4px rgba(252, 252, 252, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+
+@keyframes float-orb-1 {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(50px, -35px) scale(1.08); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes float-orb-2 {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-45px, 40px) scale(0.94); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes float-orb-3 {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(35px, 30px) scale(1.06); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes float-orb-4 {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-30px, -40px) scale(1.04); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+.animate-liquid-1 { animation: float-orb-1 22s ease-in-out infinite; }
+.animate-liquid-2 { animation: float-orb-2 26s ease-in-out infinite; }
+.animate-liquid-3 { animation: float-orb-3 24s ease-in-out infinite; }
+.animate-liquid-4 { animation: float-orb-4 30s ease-in-out infinite; }
+
+.apple-glass-rim {
+    position: relative;
+}
+
+.apple-glass-rim::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(252, 252, 252, 0.35) 50%, transparent 100%);
+    pointer-events: none;
+    border-radius: inherit;
+}
+
+html {
+    color-scheme: dark;
+}
+
+section {
+    scroll-margin-top: 6rem;
+}
+
+::selection {
+    background-color: rgba(252, 252, 252, 0.25);
+    color: #fcfcfc;
+}
