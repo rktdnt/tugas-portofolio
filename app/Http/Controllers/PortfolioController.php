@@ -39,4 +39,12 @@ class PortfolioController extends Controller
             'portofolio' => Project::query()->ordered()->get(),
         ]);
     }
+
+    public function apiExplorer(): View
+    {
+        return view('portfolio.api-explorer', [
+            'pribadi' => Profile::current(),
+            'projects' => Project::query()->ordered()->get(),
+        ]);
+    }
 }

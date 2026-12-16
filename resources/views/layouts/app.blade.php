@@ -46,6 +46,10 @@
                    class="px-2.5 sm:px-4 py-1.5 rounded-full font-medium transition-all {{ request()->routeIs('projects.*') ? 'text-palette-light bg-white/[0.12]' : 'text-palette-silver hover:text-palette-light hover:bg-white/[0.12]' }}">
                     Proyek
                 </a>
+                <a href="{{ route('api.explorer') }}"
+                   class="px-2.5 sm:px-4 py-1.5 rounded-full font-medium transition-all {{ request()->routeIs('api.explorer') ? 'text-palette-light bg-white/[0.12]' : 'text-palette-silver hover:text-palette-light hover:bg-white/[0.12]' }}">
+                    API
+                </a>
                 <a href="{{ route('contact.create') }}"
                    class="px-2.5 sm:px-4 py-1.5 rounded-full font-medium transition-all {{ request()->routeIs('contact.*') ? 'text-palette-light bg-white/[0.12]' : 'text-palette-silver hover:text-palette-light hover:bg-white/[0.12]' }}">
                     Kontak

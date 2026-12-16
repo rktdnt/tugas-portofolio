@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PortfolioController::class, 'home'])->name('home');
 Route::get('/proyek', [PortfolioController::class, 'projects'])->name('projects.index');
+Route::get('/api-explorer', [PortfolioController::class, 'apiExplorer'])->name('api.explorer');
 Route::get('/kontak', [ContactController::class, 'create'])->name('contact.create');
 Route::post('/kontak', [ContactController::class, 'store'])->name('contact.store');
 
