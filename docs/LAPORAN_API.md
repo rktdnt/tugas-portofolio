@@ -17,36 +17,9 @@ Pada halaman utama (`/`), `PortfolioController::fetchJakartaWeather()` mengambil
 
 ![Banner Cuaca Jakarta di Halaman Utama](screenshots/01-home-weather-banner.png)
 
-**Source Code (`app/Http/Controllers/PortfolioController.php`):**
+**Screenshot Source Code (`app/Http/Controllers/PortfolioController.php`):**
 
-```php
-private function fetchJakartaWeather(): ?array
-{
-    try {
-        $response = Http::timeout(4)->get('https://api.open-meteo.com/v1/forecast', [
-            'latitude' => -6.21,
-            'longitude' => 106.85,
-            'current' => 'temperature_2m,wind_speed_10m',
-        ]);
-
-        if (! $response->successful()) {
-            return null;
-        }
-
-        $temperature = $response->json('current.temperature_2m');
-        if ($temperature === null) {
-            return null;
-        }
-
-        return [
-            'temperature' => $temperature,
-            'wind_speed' => $response->json('current.wind_speed_10m'),
-        ];
-    } catch (Throwable) {
-        return null;
-    }
-}
-```
+![Source Code PortfolioController.php](screenshots/09-code-portfolio-controller.png)
 
 ### B. Dropdown Bertingkat Provinsi & Kota/Kabupaten (API Wilayah Indonesia)
 
@@ -56,76 +29,22 @@ Pada halaman kontak (`/kontak`), `ContactController::create()` memuat daftar pro
 
 ![Dropdown Provinsi dan Kota di Halaman Kontak](screenshots/02-kontak-wilayah-indonesia.png)
 
-**Source Code (`app/Http/Controllers/WilayahController.php`):**
+**Screenshot Source Code (`app/Http/Controllers/WilayahController.php`):**
 
-```php
-<?php
-
-namespace App\Http\Controllers;
-
-use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Http;
-use Throwable;
-
-class WilayahController extends Controller
-{
-    private const BASE_URL = 'https://emsifa.github.io/api-wilayah-indonesia/api';
-
-    public static function fetchProvinces(): array
-    {
-        try {
-            $response = Http::timeout(5)->get(self::BASE_URL.'/provinces.json');
-
-            return $response->successful() && is_array($response->json())
-                ? $response->json()
-                : [];
-        } catch (Throwable) {
-            return [];
-        }
-    }
-
-    public function cities(string $provinceId): JsonResponse
-    {
-        if (! ctype_digit($provinceId)) {
-            return response()->json([]);
-        }
-
-        try {
-            $response = Http::timeout(5)->get(self::BASE_URL."/regencies/{$provinceId}.json");
-
-            return response()->json(
-                $response->successful() && is_array($response->json()) ? $response->json() : []
-            );
-        } catch (Throwable) {
-            return response()->json([]);
-        }
-    }
-}
-```
+![Source Code WilayahController.php](screenshots/08-code-wilayah-controller.png)
 
 ---
 
 ## 2. Unit 2 & 3: Membangun REST API, Pencarian (`?search=`), & API Explorer
 
-### A. Routing & Endpoint REST API (`routes/api.php`)
+### A. Routing & Controller REST API
 
-```php
-<?php
+1. **Routing API (`routes/api.php`):**
+   ![Source Code routes/api.php](screenshots/07-code-routes-api.png)
 
-use App\Http\Controllers\Api\PortfolioApiController;
-use Illuminate\Support\Facades\Route;
-
-Route::prefix('')->name('api.')->group(function (): void {
-    Route::get('/portfolio', [PortfolioApiController::class, 'summary'])->name('portfolio');
-    Route::get('/profile', [PortfolioApiController::class, 'profile'])->name('profile');
-    Route::get('/projects', [PortfolioApiController::class, 'projects'])->name('projects.index');
-    Route::get('/projects/{project}', [PortfolioApiController::class, 'showProject'])->name('projects.show');
-    Route::get('/skills', [PortfolioApiController::class, 'skills'])->name('skills.index');
-    Route::get('/educations', [PortfolioApiController::class, 'educations'])->name('educations.index');
-    Route::get('/experiences', [PortfolioApiController::class, 'experiences'])->name('experiences.index');
-    Route::post('/contact', [PortfolioApiController::class, 'storeContact'])->name('contact.store');
-});
-```
+2. **Controller REST API (`app/Http/Controllers/Api/PortfolioApiController.php`):**
+   ![Source Code PortfolioApiController.php Bagian 1](screenshots/10-code-portfolio-api-controller-1.png)
+   ![Source Code PortfolioApiController.php Bagian 2](screenshots/11-code-portfolio-api-controller-2.png)
 
 ### B. Screenshot Antarmuka API Explorer (`/api-explorer`)
 
