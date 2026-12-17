@@ -8,6 +8,7 @@ use App\Models\Profile;
 use App\Models\Project;
 use App\Models\Skill;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class PortfolioApiTest extends TestCase
@@ -120,5 +121,58 @@ class PortfolioApiTest extends TestCase
         $this->get('/api-explorer')
             ->assertOk()
             ->assertSee('Portfolio API Explorer');
+    }
+
+    public function test_home_page_displays_weather_banner_and_handles_offline_fallback(): void
+    {
+        Profile::factory()->create();
+
+        Http::fake([
+            'api.open-meteo.com/*' => Http::sequence()
+                ->push([
+                    'current' => [
+                        'temperature_2m' => 31.4,
+                        'wind_speed_10m' => 11.2,
+                    ],
+                ], 200)
+                ->push([], 500),
+        ]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Cuaca Jakarta saat ini:')
+            ->assertSee('31.4');
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Cuaca Jakarta: Mode offline');
+    }
+
+    public function test_contact_page_and_wilayah_cities_endpoint_work_with_fallback(): void
+    {
+        Profile::factory()->create();
+
+        Http::fake([
+            'emsifa.github.io/api-wilayah-indonesia/api/provinces.json' => Http::response([
+                ['id' => '31', 'name' => 'DKI JAKARTA'],
+            ], 200),
+            'emsifa.github.io/api-wilayah-indonesia/api/regencies/31.json' => Http::sequence()
+                ->push([
+                    ['id' => '3171', 'name' => 'KOTA JAKARTA SELATAN'],
+                ], 200)
+                ->push([], 500),
+        ]);
+
+        $this->get('/kontak')
+            ->assertOk()
+            ->assertSee('DKI JAKARTA');
+
+        $this->getJson('/wilayah/kota/31')
+            ->assertOk()
+            ->assertJsonPath('0.name', 'KOTA JAKARTA SELATAN');
+
+        $this->getJson('/wilayah/kota/31')
+            ->assertOk()
+            ->assertExactJson([]);
     }
 }

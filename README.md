@@ -31,8 +31,13 @@ Repositori ini berisi aplikasi web portofolio berbasis **Laravel** yang dilengka
 }
 ```
 
-## Lokasi Source Code Utama
+## Lokasi Source Code & Dokumentasi Praktikum
 
+- **Laporan Hasil Latihan Mandiri (Markdown):** [`docs/LAPORAN_API.md`](docs/LAPORAN_API.md)
+- **Laporan Hasil Latihan Mandiri (Word):** [`docs/Laporan_Praktikum_Pertemuan12_API.docx`](docs/Laporan_Praktikum_Pertemuan12_API.docx)
+- **Postman Collection:** [`docs/tugas-portofolio-api.postman_collection.json`](docs/tugas-portofolio-api.postman_collection.json)
+- **Screenshot Antarmuka:** [`docs/screenshots/`](docs/screenshots/)
+- **Integrasi API Pihak Ketiga (Open-Meteo & Wilayah Indonesia):** `app/Http/Controllers/PortfolioController.php`, `app/Http/Controllers/WilayahController.php`, `app/Http/Controllers/ContactController.php`
 - **Routing API:** `routes/api.php` dan `bootstrap/app.php`
 - **Controller API:** `app/Http/Controllers/Api/PortfolioApiController.php`
 - **Routing & Controller Web (API Explorer):** `routes/web.php` dan `app/Http/Controllers/PortfolioController.php`

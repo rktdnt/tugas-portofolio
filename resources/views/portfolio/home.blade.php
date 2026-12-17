@@ -6,9 +6,23 @@
     {{-- 1. SECTION: BERANDA / HERO --}}
     <section id="beranda" class="pt-6 sm:pt-10">
         <div class="space-y-6">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium text-palette-light bg-white/[0.05] backdrop-blur-xl border border-apple-borderRim shadow-glass-sm">
-                <span class="w-2 h-2 rounded-full bg-palette-light animate-pulse shadow-[0_0_8px_#ffffff]"></span>
-                <span class="text-palette-silver">// available for opportunities &bull; {{ $pribadi->domisili }}</span>
+            <div class="flex flex-wrap items-center gap-2.5">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium text-palette-light bg-white/[0.05] backdrop-blur-xl border border-apple-borderRim shadow-glass-sm">
+                    <span class="w-2 h-2 rounded-full bg-palette-light animate-pulse shadow-[0_0_8px_#ffffff]"></span>
+                    <span class="text-palette-silver">// available for opportunities &bull; {{ $pribadi->domisili }}</span>
+                </div>
+
+                @if ($cuaca !== null)
+                    <div id="weather-banner" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium text-emerald-200 bg-emerald-500/10 backdrop-blur-xl border border-emerald-400/25 shadow-glass-sm">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span>Cuaca Jakarta saat ini: <strong class="text-white">{{ $cuaca['temperature'] }} &deg;C</strong>@if ($cuaca['wind_speed'] !== null) &bull; Angin {{ $cuaca['wind_speed'] }} km/j @endif</span>
+                    </div>
+                @else
+                    <div id="weather-banner" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium text-palette-silver bg-white/[0.04] backdrop-blur-xl border border-white/10 shadow-glass-sm">
+                        <span class="w-2 h-2 rounded-full bg-palette-charcoal"></span>
+                        <span>Cuaca Jakarta: Mode offline (data tidak tersedia)</span>
+                    </div>
+                @endif
             </div>
 
             <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-palette-light leading-tight">

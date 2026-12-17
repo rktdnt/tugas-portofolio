@@ -1,0 +1,202 @@
+{
+  "info": {
+    "_postman_id": "a8f4c1e2-6b7d-4e9a-9c12-1234567890ab",
+    "name": "tugas-portofolio-api",
+    "description": "Postman Collection untuk Praktikum API Pertemuan 12 (REST API Portofolio & API Pihak Ketiga)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET Portfolio Summary",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/portfolio",
+          "host": ["{{base_url}}"],
+          "path": ["api", "portfolio"]
+        }
+      }
+    },
+    {
+      "name": "2. GET Profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/profile",
+          "host": ["{{base_url}}"],
+          "path": ["api", "profile"]
+        }
+      }
+    },
+    {
+      "name": "3. GET Projects (All)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/projects",
+          "host": ["{{base_url}}"],
+          "path": ["api", "projects"]
+        }
+      }
+    },
+    {
+      "name": "4. GET Projects (Search & Filter)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/projects?featured=1&search=Halcyon",
+          "host": ["{{base_url}}"],
+          "path": ["api", "projects"],
+          "query": [
+            { "key": "featured", "value": "1" },
+            { "key": "search", "value": "Halcyon" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. GET Project Detail (200)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/projects/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "projects", "1"]
+        }
+      }
+    },
+    {
+      "name": "6. GET Project Not Found (404)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/projects/9999",
+          "host": ["{{base_url}}"],
+          "path": ["api", "projects", "9999"]
+        }
+      }
+    },
+    {
+      "name": "7. GET Skills",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/skills?kategori=spesialisasi",
+          "host": ["{{base_url}}"],
+          "path": ["api", "skills"],
+          "query": [
+            { "key": "kategori", "value": "spesialisasi" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. GET Educations",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/educations",
+          "host": ["{{base_url}}"],
+          "path": ["api", "educations"]
+        }
+      }
+    },
+    {
+      "name": "9. GET Experiences",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/experiences",
+          "host": ["{{base_url}}"],
+          "path": ["api", "experiences"]
+        }
+      }
+    },
+    {
+      "name": "10. POST Contact (201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama\": \"Budi Santoso\",\n  \"email\": \"budi@example.com\",\n  \"telepon\": \"081234567890\",\n  \"kategori\": \"proyek\",\n  \"layanan\": \"backend\",\n  \"pesan\": \"Halo, saya tertarik berdiskusi mengenai implementasi REST API Laravel.\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/contact",
+          "host": ["{{base_url}}"],
+          "path": ["api", "contact"]
+        }
+      }
+    },
+    {
+      "name": "11. POST Contact Validation Error (422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" },
+          { "key": "Content-Type", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama\": \"\",\n  \"email\": \"bukan-email\",\n  \"pesan\": \"\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/contact",
+          "host": ["{{base_url}}"],
+          "path": ["api", "contact"]
+        }
+      }
+    },
+    {
+      "name": "12. GET Wilayah Kota (Proxy API Wilayah Indonesia)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json", "type": "text" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/wilayah/kota/31",
+          "host": ["{{base_url}}"],
+          "path": ["wilayah", "kota", "31"]
+        }
+      }
+    }
+  ]
+}

@@ -26,6 +26,8 @@ class StoreContactMessageRequest extends FormRequest
             'nama' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email', 'max:150'],
             'telepon' => ['nullable', 'string', 'max:50'],
+            'provinsi' => ['nullable', 'string', 'max:20'],
+            'kota' => ['nullable', 'string', 'max:20'],
             'kategori' => ['nullable', 'string', 'in:proyek,karir,diskusi'],
             'layanan' => ['nullable', 'string', 'in:backend,database,aosp,web,lainnya'],
             'pesan' => ['required', 'string', 'max:5000'],

@@ -160,6 +160,41 @@
                             class="w-full px-4 py-3 bg-white/[0.04] backdrop-blur-md border border-apple-borderRim rounded-xl text-palette-light text-sm focus:outline-none focus:border-palette-light focus:ring-2 focus:ring-white/20 shadow-[inset_0_1px_2px_rgba(0,0,0,0.3)] transition-all placeholder:text-palette-charcoal"
                         />
                     </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                        <div>
+                            <label for="provinsi" class="block text-xs sm:text-sm font-medium text-palette-light mb-1.5">
+                                Provinsi (API Wilayah Indonesia)
+                            </label>
+                            <select
+                                id="provinsi"
+                                name="provinsi"
+                                class="w-full px-4 py-3 bg-[#191919] border border-apple-borderRim rounded-xl text-palette-light text-sm focus:outline-none focus:border-palette-light focus:ring-2 focus:ring-white/20 shadow-[inset_0_1px_2px_rgba(0,0,0,0.3)] transition-all"
+                            >
+                                <option value="" class="bg-[#191919] text-palette-silver">
+                                    {{ count($provinsi) > 0 ? 'Pilih provinsi' : 'Data provinsi tidak tersedia (offline)' }}
+                                </option>
+                                @foreach ($provinsi as $p)
+                                    <option value="{{ $p['id'] }}" @selected(old('provinsi') == $p['id']) class="bg-[#191919] text-palette-light">
+                                        {{ $p['name'] }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="kota" class="block text-xs sm:text-sm font-medium text-palette-light mb-1.5">
+                                Kota / Kabupaten
+                            </label>
+                            <select
+                                id="kota"
+                                name="kota"
+                                class="w-full px-4 py-3 bg-[#191919] border border-apple-borderRim rounded-xl text-palette-light text-sm focus:outline-none focus:border-palette-light focus:ring-2 focus:ring-white/20 shadow-[inset_0_1px_2px_rgba(0,0,0,0.3)] transition-all"
+                            >
+                                <option value="" class="bg-[#191919] text-palette-silver">Pilih kota / kabupaten</option>
+                            </select>
+                        </div>
+                    </div>
                 </fieldset>
 
                 <fieldset class="border border-white/[0.12] bg-white/[0.02] rounded-2xl p-4 sm:p-6 space-y-4">
@@ -239,4 +274,36 @@
             </form>
         </article>
     </section>
+
+    <script>
+        document.getElementById('provinsi')?.addEventListener('change', async function () {
+            const kotaSelect = document.getElementById('kota');
+            if (!kotaSelect) return;
+
+            const provinceId = this.value;
+            if (!provinceId) {
+                kotaSelect.innerHTML = '<option value="" class="bg-[#191919] text-palette-silver">Pilih kota / kabupaten</option>';
+                return;
+            }
+
+            kotaSelect.innerHTML = '<option value="" class="bg-[#191919] text-palette-silver">Memuat daftar kota...</option>';
+
+            try {
+                const res = await fetch('/wilayah/kota/' + encodeURIComponent(provinceId));
+                const data = await res.json();
+                kotaSelect.innerHTML = '<option value="" class="bg-[#191919] text-palette-silver">Pilih kota / kabupaten</option>';
+                if (Array.isArray(data)) {
+                    data.forEach((k) => {
+                        const opt = document.createElement('option');
+                        opt.value = k.id;
+                        opt.textContent = k.name;
+                        opt.className = 'bg-[#191919] text-palette-light';
+                        kotaSelect.appendChild(opt);
+                    });
+                }
+            } catch (e) {
+                kotaSelect.innerHTML = '<option value="" class="bg-[#191919] text-palette-silver">Gagal memuat kota</option>';
+            }
+        });
+    </script>
 @endsection

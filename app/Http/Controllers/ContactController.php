@@ -14,6 +14,7 @@ class ContactController extends Controller
     {
         return view('portfolio.contact', [
             'pribadi' => Profile::current(),
+            'provinsi' => WilayahController::fetchProvinces(),
         ]);
     }
 

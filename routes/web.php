@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\AdminProjectController;
 use App\Http\Controllers\Admin\AdminSkillController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PortfolioController;
+use App\Http\Controllers\WilayahController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PortfolioController::class, 'home'])->name('home');
@@ -17,6 +18,7 @@ Route::get('/proyek', [PortfolioController::class, 'projects'])->name('projects.
 Route::get('/api-explorer', [PortfolioController::class, 'apiExplorer'])->name('api.explorer');
 Route::get('/kontak', [ContactController::class, 'create'])->name('contact.create');
 Route::post('/kontak', [ContactController::class, 'store'])->name('contact.store');
+Route::get('/wilayah/kota/{provinceId}', [WilayahController::class, 'cities'])->name('wilayah.cities');
 
 Route::redirect('/index.php', '/');
 Route::redirect('/proyek.php', '/proyek');
